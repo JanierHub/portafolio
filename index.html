@@ -5,7 +5,7 @@
 <title>Janier Farid Quiñones</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Portafolio de Janier Farid Quiñones, estudiante de Ingeniería de Sistemas en Bogotá: desarrollo web, videojuegos, datos y redes. Disponible para prácticas 2027-1.">
-<meta name="theme-color" content="#2c1a42">
+<meta name="theme-color" content="#9a3d22">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="Janier Farid Quiñones · Ingeniería de Sistemas">
@@ -16,14 +16,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&display=swap"><link rel="stylesheet" href="estilos.css">
 <script>try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>
 
 <header class="barra">
-  <a class="marca" href="#inicio" aria-label="Janier Farid, inicio">JF</a>
+  <a class="marca" href="#inicio" aria-label="JF, Janier Farid, inicio"><img src="favicon.svg" width="42" height="42" alt=""><span>Janier Farid</span></a>
   <nav aria-label="Principal">
     <a href="#proyectos">Proyectos</a>
     <a href="#habilidades">Habilidades</a>
@@ -38,7 +38,7 @@
 <main id="contenido">
   <section class="portada" id="inicio">
     <div class="presentacion">
-      <h1>Janier Farid Quiñones Quiñones</h1>
+      <h1>Janier Farid <span>Quiñones Quiñones</span></h1>
       <p class="rol">Estudiante de Ingeniería de Sistemas, 8.º semestre, en la Konrad Lorenz de Bogotá.</p>
       <p>Me interesa resolver problemas con tecnología. Exploro el desarrollo de software, la analítica de datos y la inteligencia artificial a través de proyectos académicos y personales.</p>
       <p class="disponible">Disponible para prácticas 2027-1</p>
@@ -48,7 +48,7 @@
         <a class="boton linea" href="#contacto">Escribirme</a>
       </div>
     </div>
-    <img class="retrato" src="img/retrato.webp" width="812" height="1444" alt="Retrato de Janier Farid Quiñones" fetchpriority="high">
+    <div class="marco"><img class="retrato" src="img/retrato.webp" width="812" height="1444" alt="Retrato de Janier Farid Quiñones" fetchpriority="high"></div>
   </section>
 
   <section class="proyectos" id="proyectos">
@@ -116,7 +116,7 @@
   </section>
 </main>
 
-<footer><span>Janier Farid Quiñones Quiñones</span><a href="#inicio">Volver arriba</a></footer>
+<footer><span class="firma"><img src="favicon.svg" width="42" height="42" alt="Logo JF">Janier Farid Quiñones Quiñones</span><a href="#inicio">Volver arriba</a></footer>
 
 <dialog id="ficha" aria-labelledby="ficha-titulo"></dialog>
 
