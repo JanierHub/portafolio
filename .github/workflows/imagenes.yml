@@ -23,7 +23,7 @@ jobs:
           cp package/files/schibsted-grotesk-latin-wght-normal.woff2 "$GITHUB_WORKSPACE/fuentes/schibsted-grotesk.woff2"
           cp package/LICENSE "$GITHUB_WORKSPACE/fuentes/LICENCIA-OFL.txt"
           cd "$GITHUB_WORKSPACE"
-          echo '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#2c1a42" d="M0 0h64v64H0z"/><path fill="none" stroke="#fff" stroke-width="8" d="M26 14v25a8 8 0 0 1-15 3"/><path fill="none" stroke="#ff7a2f" stroke-width="8" d="M53 18H39v32M39 33h12"/></svg>' > favicon.svg
+          test -f favicon.svg
       - name: Generar
         run: |
           cat > cv.html <<'FIN_CV'
@@ -155,13 +155,13 @@ jobs:
                   'NEXUS IA': [('nexus-ia-empleos', None), ('nexus-ia-entrevista', None)],
                   'Infraestructura y redes': [('redes-topologia', None), ('redes-ping', None)]}.items():
                   for src, (n, caja) in zip(ficha(titulo), salidas): guardar(imagen(src), n, 1560, caja)
-              lienzo = Image.new('RGB', (2880, 1800), '#d9cdf0')
+              lienzo = Image.new('RGB', (2880, 1800), '#eddccb')
               for src, x in zip(ficha('Red social universitaria'), [560, 1480]):
                   t = imagen(src).convert('RGB'); w, h = t.size
                   t = t.crop((int(w*.116), int(h*.05), int(w*.88), int(h*.997)) if w/h > .5 else (0, int(h*.05), w, h))
                   t = t.resize((840, round(t.height*840/t.width)), 3)
                   m = Image.new('L', t.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, t.width, t.height), 56, fill=255)
-                  ImageDraw.Draw(lienzo).rounded_rectangle((x-18, 172, x+858, 208+t.height), 70, fill='#241733')
+                  ImageDraw.Draw(lienzo).rounded_rectangle((x-18, 172, x+858, 208+t.height), 70, fill='#173b34')
                   lienzo.paste(t, (x, 190), m)
               guardar(lienzo, 'campus-portada')
 
