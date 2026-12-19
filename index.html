@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Janier Farid Quiñones</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portafolio de Janier Farid Quiñones, estudiante de Ingeniería de Sistemas en Bogotá: desarrollo web, videojuegos, datos y redes. Disponible para prácticas 2027-1.">
+<meta name="theme-color" content="#2c1a42">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Janier Farid Quiñones · Ingeniería de Sistemas">
+<meta property="og:description" content="Desarrollo web, videojuegos, datos y redes. Disponible para prácticas 2027-1.">
+<!-- Si publicas con otra dirección, cámbiala en las dos líneas siguientes -->
+<meta property="og:url" content="https://janierquinones.vercel.app/">
+<meta property="og:image" content="https://janierquinones.vercel.app/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script>try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="Janier Farid, inicio">JF</a>
+  <nav aria-label="Principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#trayectoria">Trayectoria</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main id="contenido">
+  <section class="portada" id="inicio">
+    <div class="presentacion">
+      <h1>Janier Farid Quiñones Quiñones</h1>
+      <p class="rol">Estudiante de Ingeniería de Sistemas, 8.º semestre, en la Konrad Lorenz de Bogotá.</p>
+      <p>Me interesa resolver problemas con tecnología. Exploro el desarrollo de software, la analítica de datos y la inteligencia artificial a través de proyectos académicos y personales.</p>
+      <p class="disponible">Disponible para prácticas 2027-1</p>
+      <div class="acciones">
+        <a class="boton" href="#proyectos">Ver proyectos</a>
+        <a class="boton linea" href="CV-Janier-Quinones.pdf">Ver hoja de vida</a>
+        <a class="boton linea" href="#contacto">Escribirme</a>
+      </div>
+    </div>
+    <img class="retrato" src="img/retrato.webp" width="812" height="1444" alt="Retrato de Janier Farid Quiñones" fetchpriority="high">
+  </section>
+
+  <section class="proyectos" id="proyectos">
+    <article class="destacado" id="destacado"></article>
+    <div class="franja">
+      <div class="encabezado">
+        <h2>Más proyectos</h2>
+        <div class="filtros" role="group" aria-label="Filtrar proyectos" id="filtros"></div>
+      </div>
+      <div class="rejilla" id="rejilla"></div>
+      <noscript><p>Activa JavaScript para ver los proyectos, o visítalos en <a href="https://github.com/JanierHub">github.com/JanierHub</a>.</p></noscript>
+    </div>
+  </section>
+
+  <section class="franja habilidades" id="habilidades">
+    <h2>Habilidades</h2>
+    <dl>
+      <div><dt>Desarrollo web</dt><dd>React, Angular, Next.js, Node.js</dd></div>
+      <div><dt>Programación</dt><dd>Java, C#, JavaScript, TypeScript, PHP</dd></div>
+      <div><dt>Análisis de datos</dt><dd>Power BI, Excel, Python, SQL, R</dd></div>
+      <div><dt>Bases de datos</dt><dd>MySQL, PostgreSQL, MongoDB, Supabase</dd></div>
+      <div><dt>Infraestructura y redes</dt><dd>Cisco, Linux, AWS, VirtualBox</dd></div>
+      <div><dt>Videojuegos</dt><dd>Unity, C#, diseño de escenarios</dd></div>
+      <div><dt>Inteligencia artificial</dt><dd>Integración de modelos, APIs, automatización</dd></div>
+      <div><dt>Calidad y soporte</dt><dd>Pruebas funcionales, diagnóstico, resolución de problemas</dd></div>
+    </dl>
+  </section>
+
+  <section class="franja trayectoria" id="trayectoria">
+    <h2>Trayectoria</h2>
+    <div class="columnas">
+      <div>
+        <h3>Experiencia laboral</h3>
+        <p class="grande">Group COS</p>
+        <p><strong>Agente de retención y fidelización de clientes, campaña de ETB</strong></p>
+        <p class="fecha">Enero a febrero de 2023</p>
+        <p>Resolución de problemas, comunicación y gestión de información, con enfoque en el cumplimiento de indicadores de servicio.</p>
+      </div>
+      <div>
+        <h3>Educación y cursos</h3>
+        <ul>
+          <li><strong>Fundación Universitaria Konrad Lorenz</strong><span>Ingeniería de Sistemas</span></li>
+          <li><strong>SENA</strong><span>Técnico en Asistencia Administrativa</span></li>
+          <li><strong>Cisco CCNA</strong><span>Switching, Routing and Wireless Essentials, 2025</span></li>
+          <li><strong>AWS Cloud Foundations</strong><span>Fundamentos de la nube, 2026</span></li>
+          <li><strong>AWS IA sin límites</strong><span>IA generativa, 2026</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="franja contacto" id="contacto">
+    <div>
+      <h2>Busco prácticas de Ingeniería de Sistemas para 2027-1</h2>
+      <p>Si tienes una vacante o un proyecto, escríbeme.</p>
+    </div>
+    <div>
+      <a class="correo" href="mailto:janierfarid@gmail.com">janierfarid@gmail.com</a>
+      <div class="acciones">
+        <button class="boton" id="copiar" type="button">Copiar correo</button>
+        <a class="boton linea" href="https://www.linkedin.com/in/janier-farid-qui%C3%B1ones-qui%C3%B1ones-37b554400/">LinkedIn</a>
+        <a class="boton linea" href="https://github.com/JanierHub">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><span>Janier Farid Quiñones Quiñones</span><a href="#inicio">Volver arriba</a></footer>
+
+<dialog id="ficha" aria-labelledby="ficha-titulo"></dialog>
+
+<script src="proyectos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
