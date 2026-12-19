@@ -1,0 +1,186 @@
+name: Generar imágenes y hoja de vida
+
+# Se ejecuta a mano (pestaña Actions) o cuando cambia este archivo
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/imagenes.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-crosextra-carlito fonts-inter fonts-noto-color-emoji
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          mkdir -p fuentes && cd "$RUNNER_TEMP" && npm pack -s @fontsource-variable/schibsted-grotesk@5.3.1 && tar xzf *.tgz
+          cp package/files/schibsted-grotesk-latin-wght-normal.woff2 "$GITHUB_WORKSPACE/fuentes/schibsted-grotesk.woff2"
+          cp package/LICENSE "$GITHUB_WORKSPACE/fuentes/LICENCIA-OFL.txt"
+          cd "$GITHUB_WORKSPACE"
+          echo '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#2c1a42" d="M0 0h64v64H0z"/><path fill="none" stroke="#fff" stroke-width="8" d="M26 14v25a8 8 0 0 1-15 3"/><path fill="none" stroke="#ff7a2f" stroke-width="8" d="M53 18H39v32M39 33h12"/></svg>' > favicon.svg
+      - name: Generar
+        run: |
+          cat > cv.html <<'FIN_CV'
+          <!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>CV Janier Farid Quiñones</title>
+          <style>@page{size:Letter;margin:11mm 14mm}body{margin:0;font:10px/1.33 Carlito,Calibri,"Liberation Sans",Arial,sans-serif;font-size:10pt;color:#111}
+          h1{margin:0;font-size:19pt;color:#1f3864;line-height:1.1}h2{margin:9px 0 4px;font-size:10.6pt;color:#1f3864;border-bottom:1px solid #1f3864;text-transform:uppercase}
+          p{margin:0 0 2px}i{color:#333}header{display:flex;justify-content:space-between}header img{width:88px;height:116px;object-fit:cover;object-position:50% 20%}
+          main{display:grid;grid-template-columns:1.38fr 1fr;gap:18px}a{color:inherit}</style>
+          <header><div><h1>JANIER FARID QUIÑONES QUIÑONES</h1><p style="font-size:12pt">Estudiante de Ingeniería de Sistemas</p><p>janierf.quinonesq@konradlorenz.edu.co</p><p>Bogotá, Colombia</p><p><a href="https://www.linkedin.com/in/janier-farid-qui%C3%B1ones-qui%C3%B1ones-37b554400/">LinkedIn: Janier Farid Quiñones Quiñones</a></p></div><img src="img/retrato.webp" alt=""></header>
+          <main><div>
+          <h2>Perfil profesional</h2><p>Profesional en formación de Ingeniería de Sistemas con capacidad analítica y orientación al logro. Manejo Excel, Power BI, Python y bases de datos (MySQL, PostgreSQL) para consolidar y analizar información, elaborar reportes y dar seguimiento a indicadores. Cuento con formación en computación en la nube (AWS) y redes (Cisco CCNA), y conocimientos en soluciones digitales e inteligencia artificial. Interés en análisis de datos, soporte tecnológico, automatización y gestión de información. Comprometido con el manejo confidencial de la información, el trabajo en equipo y el aprendizaje continuo.</p>
+          <h2>Formación</h2><p><b>Ingeniería de Sistemas</b></p><p>Fundación Universitaria Konrad Lorenz</p><p><i>Octavo semestre · Grado proyectado: 2027</i></p><p><b>Técnico en Asistencia Administrativa</b></p><p>SENA</p>
+          <h2>Experiencia profesional</h2><p><b>Agente de retención y fidelización de clientes (ETB)</b></p><p><i>Group COS · Enero 2023 – Febrero 2023</i></p><p>Consolidación y validación de información de clientes en sistemas internos.</p><p>Cumplimiento de metas de calidad y tiempos de respuesta bajo presión.</p><p>Orientación al cliente: análisis de necesidades y propuesta de soluciones.</p><p>Comunicación asertiva y manejo confidencial de la información.</p>
+          <h2>Proyectos</h2><p><b>NEXUS IA</b></p><p>Aplicación web full stack con integración de modelos de IA (LLM) y respuestas en streaming.</p><p><i>Next.js · TypeScript · Tailwind CSS · Supabase / PostgreSQL · Autenticación JWT · CI/CD (Vercel + GitHub)</i></p><p><b>VIDEOJUEGO EDUCATIVO PARA APRENDER REACT</b></p><p>Videojuego educativo desarrollado en Unity que integra una plataforma web con cursos de React, recursos de apoyo y asistencia con inteligencia artificial para acompañar el aprendizaje mediante una experiencia interactiva.</p><p><i>Unity · C# · React · Plataforma web · Integración de IA</i></p>
+          </div><div>
+          <h2>Competencias técnicas</h2><p>Análisis y reportes: Excel, Power BI, Python, SQL (MySQL, PostgreSQL).</p><p>Tecnología y soporte: redes (Cisco CCNA), sistemas operativos, hardware, AWS Cloud Foundations.</p><p>Herramientas y programación: React, Angular, Next.js, JavaScript, TypeScript, Node.js, PHP, Java, C#, Unity, HTML/CSS, Git/GitHub, APIs REST e integración de modelos IA / LLM.</p>
+          <h2>Cursos y certificaciones</h2><p><b>AWS Cloud Foundations</b></p><p>Amazon Web Services</p><p><i>Agosto 2026</i></p><p><b>IA sin límites (IA generativa)</b></p><p>Amazon Web Services</p><p><i>Agosto 2026</i></p><p><b>La era de los agentes de IA</b></p><p>Amazon Web Services</p><p><i>Agosto 2026</i></p><p><b>CCNA: Switching, Routing and Wireless Essentials</b></p><p>Cisco Networking Academy</p><p><i>Mayo 2025</i></p><p><b>Operating Systems Basics</b></p><p>Cisco Networking Academy</p><p><i>Agosto 2025</i></p>
+          <h2>Soft skills</h2><p>• Effective communication</p><p>• Teamwork</p><p>• Results orientation</p><p>• Analytical thinking</p><p>• Organization and planning</p><p>• Adaptability and continuous learning</p>
+          </div></main></html>
+          FIN_CV
+          cat > capturas.py <<'FIN_PY'
+          import io, os, subprocess, urllib.parse
+          from PIL import Image, ImageDraw
+          from playwright.sync_api import sync_playwright
+
+          os.makedirs('img', exist_ok=True)
+          NOMINA = 'https://nomina-facil-psi.vercel.app/'
+          JF = 'https://janierhub.github.io/'
+          VIEJO = 'https://jf-dev-janier-quinones.wavyvole20.chatgpt.site/'
+
+          def guardar(im, nombre, ancho=1440, caja=None):
+              im = im.convert('RGB')
+              if caja:
+                  w, h = im.size
+                  im = im.crop((int(w*caja[0]), int(h*caja[1]), int(w*caja[2]), int(h*caja[3])))
+              if im.width > ancho:
+                  im = im.resize((ancho, round(im.height*ancho/im.width)), 3)
+              im.save(f'img/{nombre}.webp', quality=84, method=6)
+              print(nombre, im.size)
+
+          with sync_playwright() as pw:
+              nav = pw.chromium.launch()
+              ctx = nav.new_context(viewport={'width': 1280, 'height': 800}, device_scale_factor=1.5, locale='es-CO', timezone_id='America/Bogota')
+              ctx.route('**/*googlesyndication*/**', lambda r: r.abort())
+
+              def captura(url, nombre, accion=None, arriba=None):
+                  p = ctx.new_page()
+                  p.goto(url)
+                  p.wait_for_timeout(600)
+                  if accion:
+                      accion(p)
+                      p.wait_for_timeout(800)
+                  if arriba:
+                      p.evaluate('([s,o])=>scrollTo(0,document.querySelector(s).getBoundingClientRect().top+scrollY-o)', arriba)
+                  p.mouse.move(2, 2)
+                  p.evaluate('document.activeElement?.blur()')
+                  p.wait_for_timeout(400)
+                  guardar(Image.open(io.BytesIO(p.screenshot())), nombre)
+                  p.close()
+
+              def llenar(**campos):
+                  def f(p):
+                      for k, v in campos.items():
+                          p.fill('[id="' + k.replace('_', '-') + '"]', v)
+                      b = p.query_selector('form button[type=submit]')
+                      if b: b.click()
+                  return f
+
+              def teclas(lista, pausa=0):
+                  def f(p):
+                      for t in lista:
+                          p.keyboard.press(t)
+                          if pausa: p.wait_for_timeout(pausa)
+                  return f
+
+              captura(NOMINA, 'nomina-facil-1-inicio')
+              captura(NOMINA+'liquidacion/', 'nomina-facil-2-liquidacion', llenar(fechaIngreso='2025-01-15', fechaRetiro='2026-11-30', salario='2500000'), ['form', 84])
+              captura(NOMINA+'prima/', 'nomina-facil-3-prima', llenar(salario='2500000'), ['form', 84])
+              captura(NOMINA+'horas-extra/', 'nomina-facil-4-horas-extra', llenar(salario='2500000', h_extraDiurna='6', h_extraNocturna='3', h_dominicalDiurna='8'), ['form', 84])
+              captura(JF, 'jf-herramientas-1-inicio')
+              captura(JF+'notas/', 'jf-herramientas-2-notas')
+              captura(JF+'notas/', 'jf-herramientas-3-promedio', None, ['#masm', 420])
+              captura(JF+'cuenta-de-cobro/', 'jf-herramientas-4-cuenta-de-cobro', llenar(fecha='2026-12-15', valor='1500000', emp='Empresa de Ejemplo S.A.S.', nit='900.000.000-0', nom='Nombre de Ejemplo', cc='1.000.000.000', pago='Cuenta de ahorros (ejemplo)', tel='300 000 0000', mail='ejemplo@correo.com'), ['form', 24])
+              captura(JF+'juegos/palabra/', 'juegos-jf-1-palabra-del-dia', teclas([*'carne', 'Enter', *'bolsa', 'Enter', *'fruta', 'Enter']))
+              captura(JF+'juegos/2048/', 'juegos-jf-2-2048', teclas(['ArrowLeft', 'ArrowDown', 'ArrowLeft', 'ArrowDown', 'ArrowRight', 'ArrowDown']*20, 8))
+              captura(JF+'juegos/trivia/', 'juegos-jf-3-trivia', lambda p: (p.evaluate('()=>{setTimeout=()=>0;q[0]=Q[1];i=0;ok=0;ver()}'), p.click('.op[data-b=true]')))
+              captura(JF+'juegos/memoria/', 'juegos-jf-4-memoria', lambda p: p.evaluate("()=>{const B=[...document.querySelectorAll('.ca')];for(const e of E.slice(0,3))B.filter(x=>a[x.dataset.i]===e).forEach(x=>x.click());B.find(x=>!x.classList.contains('ok')).click()}"))
+              captura(JF+'finanzas/', 'finanzas-jf-1-inicio')
+              captura(JF+'finanzas/credito/', 'finanzas-jf-2-credito')
+              captura(JF+'finanzas/cdt/', 'finanzas-jf-3-cdt')
+              captura(JF+'finanzas/4x1000/', 'finanzas-jf-4-4x1000')
+              for i, n in enumerate(['proyeccion', 'meta', 'cesantias']):
+                  captura(JF+'horizonte-simulador/', 'horizonte-'+n, lambda p, i=i: p.locator('[role=tab]').nth(i).click(), ['[role=tablist]', 90])
+
+              # Imágenes y videos del portafolio anterior
+              p = ctx.new_page()
+              p.goto(VIEJO)
+              p.wait_for_timeout(2500)
+              def bajar(src):
+                  r = ctx.request.get(urllib.parse.urljoin(VIEJO, src))
+                  assert r.ok, (r.status, src)
+                  return r.body()
+              def imagen(src): return Image.open(io.BytesIO(bajar(src)))
+              def ficha(titulo, etiqueta='img'):
+                  p.locator('article', has_text=titulo).first.locator('button', has_text='Ver').first.click()
+                  p.wait_for_timeout(700)
+                  s = p.eval_on_selector_all('[role=dialog] ' + etiqueta + ', dialog ' + etiqueta, 'l=>l.map(e=>e.currentSrc||e.src||e.querySelector("source")?.src)')
+                  p.keyboard.press('Escape')
+                  p.wait_for_timeout(400)
+                  s = list(dict.fromkeys(s))
+                  print(titulo, s)
+                  return s
+
+              guardar(imagen(p.get_attribute('img[alt^=Retrato]', 'src')), 'retrato', 820)
+              juego = 'NEXUS · Videojuego'
+              guardar(imagen(ficha(juego)[0]), 'nexus-error-404', 1560, (0, 0, 1, .75))
+              for src, n in zip(ficha(juego, 'video'), ['aldea', 'vuelo']):
+                  open('crudo.mp4', 'wb').write(bajar(src))
+                  subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'crudo.mp4', '-an', '-vf', "scale='min(1280,iw)':-2", '-c:v', 'libx264', '-crf', '27', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f'img/nexus-{n}.mp4'], check=True)
+                  cuadros = [(0.1, 'nexus-'+n, None)]
+                  if n == 'aldea': cuadros += [(5, 'nexus-portal', (.1, .01, .9, .74)), (7.3, 'nexus-campamento', None)]
+                  for t, salida, caja in cuadros:
+                      subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(t), '-i', 'crudo.mp4', '-frames:v', '1', 'cuadro.png'], check=True)
+                      guardar(Image.open('cuadro.png'), salida, 1560, caja)
+              for titulo, salidas in {
+                  'MiPymes Kennedy': [('mipymes-panel', None), ('mipymes-pedidos', (0, 0, 1, .97)), ('mipymes-caja', None)],
+                  'Restaurant Orders': [('restaurante-resumen', None), ('restaurante-ventas', (0, 0, 1, .95))],
+                  'cuentas sospechosas': [('deteccion-curvas', None), ('deteccion-limpieza', None)],
+                  'NEXUS IA': [('nexus-ia-empleos', None), ('nexus-ia-entrevista', None)],
+                  'Infraestructura y redes': [('redes-topologia', None), ('redes-ping', None)]}.items():
+                  for src, (n, caja) in zip(ficha(titulo), salidas): guardar(imagen(src), n, 1560, caja)
+              lienzo = Image.new('RGB', (2880, 1800), '#d9cdf0')
+              for src, x in zip(ficha('Red social universitaria'), [560, 1480]):
+                  t = imagen(src).convert('RGB'); w, h = t.size
+                  t = t.crop((int(w*.116), int(h*.05), int(w*.88), int(h*.997)) if w/h > .5 else (0, int(h*.05), w, h))
+                  t = t.resize((840, round(t.height*840/t.width)), 3)
+                  m = Image.new('L', t.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, t.width, t.height), 56, fill=255)
+                  ImageDraw.Draw(lienzo).rounded_rectangle((x-18, 172, x+858, 208+t.height), 70, fill='#241733')
+                  lienzo.paste(t, (x, 190), m)
+              guardar(lienzo, 'campus-portada')
+
+              # Hoja de vida en PDF e imagen para compartir
+              raiz = 'file://' + os.getcwd()
+              p.goto(raiz + '/cv.html'); p.wait_for_timeout(800)
+              p.pdf(path='CV-Janier-Quinones.pdf', format='Letter', print_background=True, prefer_css_page_size=True)
+              p = nav.new_page(viewport={'width': 1200, 'height': 630})
+              p.goto(raiz + '/index.html')
+              p.add_style_tag(content='.barra,.acciones,.presentacion p:nth-of-type(2){display:none!important}.portada{height:630px}')
+              p.wait_for_timeout(800)
+              p.screenshot(path='img/compartir.jpg', type='jpeg', quality=85)
+              nav.close()
+          FIN_PY
+          python capturas.py
+          rm -f cv.html capturas.py crudo.mp4 cuadro.png
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Imágenes y hoja de vida del portafolio" && git pull --rebase && git push)
