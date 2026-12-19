@@ -10,9 +10,9 @@ const PROYECTOS = [
     resumen: 'Proyecto de grado en desarrollo: misiones, personajes y escenarios 3D para practicar programación jugando.',
     problema: 'Practicar programación con ejercicios integrados a una experiencia de juego.',
     enfoque: 'El proyecto combina el videojuego en Unity con una plataforma educativa complementaria en React.',
-    etiquetas: ['Unity', 'C#', 'React'],
+    etiquetas: ['Unity', 'C#', 'React'], videos: [{ video: 'img/nexus-aldea.mp4', alt: 'Recorrido por la aldea y una misión', pie: 'Video: recorrido por la aldea' }, { video: 'img/nexus-vuelo.mp4', alt: 'Vuelo sobre el bosque en un ave de colores', pie: 'Video: exploración en vuelo' }],
     imagenes: [
-      { src: 'nexus-portal', alt: 'Portal de piedra con tres símbolos luminosos entre islas flotantes', pie: 'Portal de los cursos' },
+      { src: 'nexus-portal', alt: 'Cuatro personajes alrededor de una mesa con un mapa iluminado', pie: 'Cinemática de la historia' },
       { src: 'nexus-aldea', alt: 'El jugador camina por la aldea hacia el Maestro Ardan', pie: 'Misión en la aldea' },
       { src: 'nexus-vuelo', alt: 'El jugador vuela sobre un ave de colores encima del bosque', pie: 'Exploración en vuelo' },
       { src: 'nexus-campamento', alt: 'El jugador y su mascota junto a una cabaña, con un personaje de sombrero morado', pie: 'Misión de la compuerta' },
