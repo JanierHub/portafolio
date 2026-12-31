@@ -11,7 +11,7 @@
     const n = p.imagenes.length;
     return `<div class="carrusel ${p.ajuste || ''}" data-n="${n}">
       <div class="laminas">${p.imagenes.map((i, k) =>
-        `<img src="${ruta(i)}" alt="${i.alt}" loading="lazy" decoding="async"${k ? '' : ' class="activa"'}${k ? ' aria-hidden="true"' : ''}>`).join('')}</div>
+        `<img src="${ruta(i)}" alt="${i.alt}" loading="lazy" decoding="async" class="${k ? '' : 'activa'}${i.portada ? ' cubierta' : ''}"${k ? ' aria-hidden="true"' : ''}>`).join('')}</div>
       ${n > 1 ? `<div class="controles">
         <span class="pie">${p.imagenes[0].pie}</span>
         ${p.imagenes.map((i, k) => `<button type="button" class="punto" data-k="${k}" aria-label="Ver captura: ${i.pie}"${k ? '' : ' aria-current="true"'}></button>`).join('')}
@@ -50,16 +50,11 @@
       <button class="boton" type="button" data-ficha="${PROYECTOS.indexOf(p)}" aria-label="Ver detalles de ${p.titulo}">Ver detalles</button>
       ${p.sitio ? `<a class="boton linea" href="${p.sitio[1]}">${p.sitio[0]}</a>` : ''}</div>`;
 
-  const estrella = PROYECTOS.find(p => p.destacado);
-  $('destacado').innerHTML = carrusel(estrella) + `<div class="texto"><h2>${estrella.titulo}</h2><div><p>${estrella.resumen}</p>${etiquetas(estrella)}${botones(estrella)}</div></div>`;
-  activar($('destacado').querySelector('.carrusel'), estrella);
-
   const FILTROS = { todos: 'Todos', software: 'Software', datos: 'Datos e IA', infra: 'Infraestructura' };
   function pintar(tipo) {
     $('filtros').innerHTML = Object.entries(FILTROS).map(([k, v]) => `<button type="button" data-tipo="${k}" aria-pressed="${k === tipo}">${v}</button>`).join('');
-    const lista = PROYECTOS.filter(p => !p.destacado && (tipo === 'todos' || p.tipo === tipo));
+    const lista = PROYECTOS.filter(p => tipo === 'todos' || p.tipo === tipo);
     visor.disconnect();
-    visor.observe($('destacado').querySelector('.carrusel'));
     $('rejilla').innerHTML = lista.map(p => `<article>${carrusel(p)}<div class="texto"><h3>${p.titulo}</h3><p>${p.resumen}</p>${etiquetas(p)}${botones(p)}</div></article>`).join('');
     $('rejilla').querySelectorAll('.carrusel').forEach((c, i) => activar(c, lista[i]));
   }
