@@ -55,9 +55,11 @@ const PROYECTOS = [
     enfoque: 'Integra modelos de lenguaje mediante APIs y usa Supabase para los datos y la base de conocimiento que consulta el asistente. El código es privado.',
     etiquetas: ['Next.js', 'TypeScript', 'Supabase', 'IA / LLM'],
     imagenes: [
-      { src: 'nexus-ia-portada', alt: 'Avatar de Nexus junto a una página web creada por el asistente', pie: 'Portada' },
-      { src: 'nexus-ia-empleos', alt: 'Tarjetas de empleos con el asistente al costado', pie: 'Versión anterior: búsqueda de empleos' },
-      { src: 'nexus-ia-entrevista', alt: 'Entrevista de práctica con preguntas en el chat', pie: 'Versión anterior: práctica de entrevista' }
+      { src: 'nexus-ia-inicio', alt: 'Pantalla principal de Nexus en computador y celular, con su personaje en 3D', pie: 'Inicio con avatar 3D y voz' },
+      { src: 'nexus-ia-paginas', alt: 'Editor de una página web de panadería en computador y celular', pie: 'Editor de páginas web' },
+      { src: 'nexus-ia-diapositivas', alt: 'Diapositiva con un organigrama y el guion en el celular', pie: 'Diapositivas con guion' },
+      { src: 'nexus-ia-musica', alt: 'Estudio de música con las secciones de una canción', pie: 'Estudio de música' },
+      { src: 'nexus-ia-chat', alt: 'Chat donde Nexus entrega una página web y una presentación', pie: 'Chat que entrega archivos' }
     ]
   },
   {
