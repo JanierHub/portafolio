@@ -20,6 +20,47 @@ const PROYECTOS = [
     ]
   },
   {
+    titulo: 'GODRANK',
+    tipo: 'software',
+    resumen: 'Videojuego de héroes y villanos en desarrollo: mundo abierto en tercera persona, con vuelo, combate y eventos mundiales.',
+    problema: 'Construir un mundo abierto grande, con historia, clima y combate, como proyecto individual.',
+    enfoque: 'La lógica está en C++ sobre Unreal Engine 5.9 y dividida por temas. Un montador importa los modelos y construye el nivel a partir de un archivo con el plano del mapa. El código es privado mientras avanza el desarrollo.',
+    etiquetas: ['Unreal Engine 5.9', 'C++', '3D'],
+    imagenes: [
+      { src: 'godrank-portada', alt: 'Portada de GODRANK con dos héroes y un villano', pie: 'Portada' },
+      { src: 'godrank-bosque', alt: 'El héroe frente a un portal de piedra en un bosque de árboles rojos', pie: 'Captura del juego: Bosque del Nexo' },
+      { src: 'godrank-cumbres', alt: 'El héroe en la nieve frente a un castillo', pie: 'Captura del juego: Cumbres Heladas' },
+      { src: 'godrank-vespera', alt: 'Avenida con luces de neón bajo la lluvia', pie: 'Vista previa: lluvia en Véspera' },
+      { src: 'godrank-coloso', alt: 'Un gigante oscuro al fondo de la calle de un pueblo', pie: 'Vista previa: el Coloso' }
+    ]
+  },
+  {
+    titulo: 'Tienda de Coco',
+    tipo: 'software',
+    resumen: 'Tienda en línea del negocio familiar de coco: pedidos desde el celular, pago por Nequi o en efectivo y panel de administración.',
+    problema: 'Recibir pedidos desde el celular y tener ventas, inventario y cuentas en un solo lugar.',
+    enfoque: 'El cliente pide sin crear cuenta y sigue su pedido, y la tienda evita pedidos duplicados cuando la señal es mala. El panel maneja pedidos, inventario, precios, gastos y ventas por mes. Usa JavaScript sin frameworks y Supabase como servidor, con pruebas automáticas.',
+    etiquetas: ['JavaScript', 'HTML', 'CSS', 'Supabase'],
+    sitio: ['Ver tienda', 'https://janierhub.github.io/coco/'],
+    imagenes: [
+      { src: 'coco-portada', alt: 'Playa con palmeras y cocos, y la tienda abierta en un celular', pie: 'Portada' },
+      { src: 'coco-celular', alt: 'Dos pantallas de la tienda: inicio y pasos para pedir', pie: 'La tienda en el celular' }
+    ]
+  },
+  {
+    titulo: 'NEXUS IA',
+    tipo: 'datos',
+    resumen: 'Asistente de inteligencia artificial que crea documentos, diapositivas, páginas web, música y código, con voz y avatar 3D.',
+    problema: 'Reunir en una sola aplicación web distintas tareas de creación con IA.',
+    enfoque: 'Integra modelos de lenguaje mediante APIs y usa Supabase para los datos y la base de conocimiento que consulta el asistente. El código es privado.',
+    etiquetas: ['Next.js', 'TypeScript', 'Supabase', 'IA / LLM'],
+    imagenes: [
+      { src: 'nexus-ia-portada', alt: 'Avatar de Nexus junto a una página web creada por el asistente', pie: 'Portada' },
+      { src: 'nexus-ia-empleos', alt: 'Tarjetas de empleos con el asistente al costado', pie: 'Versión anterior: búsqueda de empleos' },
+      { src: 'nexus-ia-entrevista', alt: 'Entrevista de práctica con preguntas en el chat', pie: 'Versión anterior: práctica de entrevista' }
+    ]
+  },
+  {
     titulo: 'Nómina Fácil',
     tipo: 'software',
     resumen: 'Cinco calculadoras gratuitas para estimar liquidación laboral, prima, cesantías, vacaciones y horas extra en Colombia.',
@@ -108,18 +149,6 @@ const PROYECTOS = [
     codigo: 'https://github.com/JanierHub/kon-privacidad-frontend',
     imagenes: [
       { src: 'campus-portada', alt: 'Pantallas de horario semanal y alertas de la app', pie: 'Horario y alertas' }
-    ]
-  },
-  {
-    titulo: 'NEXUS IA',
-    tipo: 'datos',
-    resumen: 'Aplicación web que integra modelos de inteligencia artificial mediante APIs.',
-    problema: 'Facilitar el acceso a modelos de IA desde una aplicación web.',
-    enfoque: 'El módulo de empleos permite buscar vacantes y practicar entrevistas con el asistente.',
-    etiquetas: ['Next.js', 'TypeScript', 'Supabase', 'IA / LLM'],
-    imagenes: [
-      { src: 'nexus-ia-empleos', alt: 'Tarjetas de empleos con el asistente al costado', pie: 'Búsqueda de empleos' },
-      { src: 'nexus-ia-entrevista', alt: 'Entrevista de práctica con preguntas en el chat', pie: 'Práctica de entrevista' }
     ]
   },
   {
